@@ -1,0 +1,204 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "real state setting service",
+        "description": "real state setting service docs",
+        "contact": {
+            "email": "isaacghorbani@gmail.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/v1",
+            "description": "setting.vsupp.ir"
+        }
+    ],
+    "paths": {
+        "/settings": {
+            "get": {
+                "tags": [
+                    "get settings"
+                ],
+                "operationId": "get_settings",
+                "responses": {
+                    "200": {
+                        "description": "Settings List With Pagination"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/settings/{key}": {
+            "get": {
+                "tags": [
+                    "get settings"
+                ],
+                "operationId": "get_setting",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "in": "path",
+                        "description": "setting key",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "string": {
+                                "summary": "key",
+                                "value": "TEST"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get setting"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/panel/settings/{key}": {
+            "get": {
+                "tags": [
+                    "manage settings"
+                ],
+                "operationId": "panel_get_setting",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "in": "path",
+                        "description": "setting key",
+                        "required": true,
+                        "schema": {
+                            "type": "int"
+                        },
+                        "examples": {
+                            "int": {
+                                "summary": "key",
+                                "value": "1"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get setting"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "manage settings"
+                ],
+                "operationId": "get setting",
+                "parameters": [
+                    {
+                        "name": "coupon_id",
+                        "in": "path",
+                        "description": "setting key to bee delete",
+                        "required": true,
+                        "schema": {
+                            "type": "int"
+                        },
+                        "examples": {
+                            "int": {
+                                "summary": "setting key",
+                                "value": "1"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete setting"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/panel/settings": {
+            "get": {
+                "tags": [
+                    "manage settings"
+                ],
+                "operationId": "settingsList",
+                "responses": {
+                    "200": {
+                        "description": "Settings List With Pagination"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "manage settings"
+                ],
+                "operationId": "settingCreate",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "key": {
+                                        "type": "string",
+                                        "example": "TEST"
+                                    },
+                                    "value": {
+                                        "type": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "create setting"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "get settings",
+            "description": "get settings"
+        },
+        {
+            "name": "manage settings",
+            "description": "manage settings"
+        }
+    ]
+}
